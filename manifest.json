@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Resume Helper",
+  "version": "0.1.0",
+  "description": "根据结构化简历自动填写招聘官网表单的 Chrome/Edge 插件 MVP。",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_title": "Resume Helper",
+    "default_popup": "src/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/lib/profile-schema.js",
+        "src/lib/storage.js",
+        "src/lib/llm-client.js",
+        "src/lib/autofill.js",
+        "src/lib/site-adapters.js",
+        "src/sites/moka.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

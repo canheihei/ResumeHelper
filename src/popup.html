@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Helper</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <section class="hero">
+        <p class="eyebrow">Resume Helper</p>
+        <h1>校招自动填表</h1>
+        <p class="desc">结构化简历 + 站点适配 + 可选 AI 语义匹配。</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>简历 JSON</h2>
+          <button id="load-sample" type="button" class="ghost">加载示例</button>
+        </div>
+        <div class="import-row">
+          <input id="resume-file" type="file" accept=".json,.txt,.md,.markdown,.pdf">
+          <button id="import-file" type="button">导入文件</button>
+        </div>
+        <p class="hint">当前直接支持 `JSON / TXT / Markdown`。PDF 入口已预留，但还没内置文本抽取引擎。</p>
+        <textarea id="profile-input" spellcheck="false"></textarea>
+        <div class="actions">
+          <button id="save-profile" type="button" class="primary">保存简历</button>
+          <button id="run-fill" type="button">填写当前页面</button>
+          <button id="clear-profile" type="button">清空</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>AI 语义匹配</h2>
+          <label class="toggle">
+            <input id="ai-enabled" type="checkbox">
+            <span>启用</span>
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Base URL</span>
+            <input id="ai-base-url" type="text" placeholder="https://api.openai.com/v1">
+          </label>
+          <label class="field">
+            <span>模型名</span>
+            <input id="ai-model" type="text" placeholder="gpt-4.1-mini">
+          </label>
+          <label class="field">
+            <span>API Key</span>
+            <input id="ai-api-key" type="password" placeholder="sk-...">
+          </label>
+          <label class="field">
+            <span>超时毫秒</span>
+            <input id="ai-timeout-ms" type="number" min="1000" step="1000" placeholder="15000">
+          </label>
+        </div>
+
+        <p class="hint">API Key 仅保存在当前浏览器扩展本地存储里。公开发布时不建议走纯前端直连。</p>
+
+        <div class="actions">
+          <button id="save-ai" type="button" class="primary">保存 AI 配置</button>
+          <button id="test-ai" type="button">测试接口</button>
+        </div>
+      </section>
+
+      <section class="card compact">
+        <h2>当前支持字段</h2>
+        <pre id="field-list"></pre>
+      </section>
+
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="lib/profile-schema.js"></script>
+    <script src="lib/storage.js"></script>
+    <script src="lib/llm-client.js"></script>
+    <script src="lib/resume-importer.js"></script>
+    <script src="popup.js"></script>
+  </body>
+  </html>

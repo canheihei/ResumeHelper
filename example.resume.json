@@ -1,0 +1,38 @@
+{
+  "basic": {
+    "name": "张三",
+    "phone": "13800138000",
+    "email": "zhangsan@example.com",
+    "wechat": "zhangsan_wechat",
+    "gender": "男",
+    "birthDate": "2002-08-15",
+    "politicalStatus": "共青团员"
+  },
+  "location": {
+    "currentCity": "上海"
+  },
+  "education": {
+    "school": "某某大学",
+    "degree": "本科",
+    "major": "计算机科学与技术",
+    "graduationYear": "2027"
+  },
+  "job": {
+    "targetRole": "前端开发工程师",
+    "firstChoiceRole": "前端开发工程师",
+    "secondChoiceRole": "",
+    "targetCity": "上海",
+    "expectedSalary": "面议",
+    "recommenderCode": ""
+  },
+  "links": {
+    "github": "https://github.com/example",
+    "portfolio": "https://example.com",
+    "linkedin": ""
+  },
+  "profile": {
+    "summary": "有完整项目开发经历，熟悉前端工程化、浏览器扩展开发和数据可视化。",
+    "skills": "JavaScript / TypeScript / React / Node.js / Chrome Extension",
+    "projects": "独立完成招聘自动填表插件原型，支持结构化简历存储、字段识别与表单自动填写。"
+  }
+}

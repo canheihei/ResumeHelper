@@ -1,0 +1,196 @@
+:root {
+  color-scheme: light;
+  --bg: #f4efe6;
+  --card: rgba(255, 252, 247, 0.92);
+  --border: rgba(27, 31, 35, 0.12);
+  --text: #162021;
+  --muted: #5a6668;
+  --accent: #e96b2c;
+  --accent-strong: #cc5318;
+  --ghost: #e8dccb;
+  --input-bg: #fffdfa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 440px;
+  background:
+    radial-gradient(circle at top right, rgba(233, 107, 44, 0.18), transparent 34%),
+    linear-gradient(180deg, #f5f0e8 0%, var(--bg) 100%);
+  color: var(--text);
+  font: 14px/1.5 "Segoe UI", "PingFang SC", sans-serif;
+}
+
+.popup {
+  padding: 18px;
+}
+
+.hero {
+  margin-bottom: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+}
+
+.hero h1 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.desc {
+  margin: 0;
+  color: var(--muted);
+}
+
+.card {
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  backdrop-filter: blur(8px);
+}
+
+.compact {
+  margin-bottom: 0;
+}
+
+.card-head,
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.card-head h2 {
+  margin: 0;
+}
+
+textarea,
+button,
+pre,
+input {
+  font: inherit;
+}
+
+textarea,
+input[type="text"],
+input[type="password"],
+input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(27, 31, 35, 0.16);
+  border-radius: 14px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 14px;
+  cursor: pointer;
+  background: var(--ghost);
+  color: var(--text);
+}
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+button.ghost {
+  padding: 8px 12px;
+}
+
+button:hover {
+  filter: brightness(0.98);
+}
+
+.actions {
+  margin-top: 12px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.import-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.import-row input[type="file"] {
+  flex: 1;
+  padding: 10px;
+  background: var(--input-bg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field span,
+.hint,
+pre,
+.status,
+.toggle span {
+  color: var(--muted);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.toggle input {
+  width: auto;
+  padding: 0;
+}
+
+.hint {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.status {
+  min-height: 21px;
+  margin: 12px 0 0;
+}
+
+pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
