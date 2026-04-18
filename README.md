@@ -50,7 +50,7 @@ example.resume.json
 
 ## 简历格式
 
-建议优先使用结构化 JSON。示例见 [example.resume.json](/E:/OftenUse/CommonApp/ResumeHelper/example.resume.json)。
+建议优先使用结构化 JSON。示例见 example.resume.json
 
 当前导入能力：
 
@@ -89,7 +89,7 @@ example.resume.json
 
 这个版本是“规则优先，LLM 兜底”的结构，已经能覆盖一部分标准表单，但大型招聘官网通常还需要站点专用适配。
 
-推荐下一步按下面方式扩展：
+下一步更新将按下面方式扩展：
 
 1. 在 `src/sites/` 下增加目标站点适配文件
 2. 为目标站点写固定字段选择器和特殊组件填充值逻辑
@@ -99,7 +99,7 @@ example.resume.json
 
 ## 已知限制
 
-- 你提供的 Moka HTML 主要是官网与初始化数据，不是完整投递表单 DOM，所以当前是先接入 Moka 站点识别和通用控件策略，还没做到针对某个具体投递弹窗的逐字段选择器定制
+- 类似 Moka HTML 主要是官网与初始化数据，不是完整投递表单 DOM，所以当前是先接入 Moka 站点识别和通用控件策略，还没做到针对某个具体投递弹窗的逐字段选择器定制
 - 复杂 React / Vue 组件库表单可能只靠原生事件不够，需要站点定制适配
 - 纯前端插件里保存 API Key 只适合个人使用，不适合公开产品化
 - `PDF -> JSON` 目前还没有内置 parser；下一步推荐接 `pdf.js` 做文本抽取，扫描版 PDF 再接 OCR
